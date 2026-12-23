@@ -58,12 +58,12 @@ Build recipes: the `cba` build kit (not published here).
 | Infinity X | 16 | vanilla non-dynamic, GMS dynamic | yes | ⏳ queued |
 | /e/OS | v4.6-a16 | dynamic (microG) | not checked | ⏳ queued |
 | LightningOS | no public manifest found | blocked | unknown | 🚫 blocked |
-| **POX OS** | own ROM, Android 17 QPR2 (`pox-17.0`) | not buildable for begonia yet | n/a | 📝 planned |
+| **POX OS** | own universal ROM, Android 17 QPR2 (`pox-17.0`) | GSI first; device layers later | n/a | 📝 planned |
 
 Android 17 builds are a later pass.
 
 ## 🦊 POX OS (planned)
 
-POX OS is my own ROM, developed in the `pox-os` GitHub organisation. It is based on Android 17 QPR2 (AOSP `android-17.0.0_r2`, branch `pox-17.0`). Maintainer **TXO R**, build type **POX PROJECT BUILD**.
+POX OS is my own **universal** Android ROM, developed in the `pox-os` GitHub organisation (Android 17 QPR2, branch `pox-17.0`). One GSI boots on Treble devices, and **compatibility layers** written next to each device tree add support for a phone family. This phone (begonia) will be one such layer, written later. Maintainer **TXO R**, build type **POX PROJECT BUILD**.
 
-**Status: planned.** There is no begonia device tree for it yet, and Android 17 on this phone is unproven. Nothing is built, flashed or booted. Releases will bundle the ROM ZIP, OrangeFox recovery and the [POX kernel](https://github.com/pitpitpo/pox-kernel-begonia).
+**Status: planned.** Nothing is built, flashed or booted.
