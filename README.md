@@ -15,8 +15,9 @@ Maintainer **TXO R** · Build type **POX PROJECT BUILD** · Device trees and ker
 | Vanilla | dynamic | 1.94 GB | [GoFile](https://gofile.io/d/erWnyZDa) |
 | GMS | dynamic | 2.79 GB | [GoFile](https://gofile.io/d/9AzAj7Xs) |
 | GMS + Aperture | dynamic | 2.80 GB | [GoFile](https://gofile.io/d/GVCQYs34) |
+| Vanilla, **ext4** | non-dynamic | 1.83 GB | [GoFile](https://gofile.io/d/VwFeZ10P) |
 
-The first dynamic GMS build has no Aperture camera app. The "GMS + Aperture" build adds it (the build config adds the app; I did not open the image to check). All of these images use the **erofs** filesystem, not ext4.
+The first dynamic GMS build has no Aperture camera app. The "GMS + Aperture" build adds it (the build config adds the app; I did not open the image to check). Every row except the ext4 one uses the **erofs** filesystem; the ext4 build has `system` and `vendor` as ext4.
 
 **Vanilla** has no Google apps, **GMS** includes them. **Dynamic** uses dynamic partitions, **non-dynamic** uses plain system and vendor partitions.
 
@@ -30,6 +31,7 @@ f47ce52dbc672746a03a978d8352fce27ea36e924cce70f2906313068eaf910a  vanilla, non-d
 37966c2a9f114b0b9d9b10b93ccec91ff2e164a26322c0512aa3be39eed05d31  vanilla, dynamic
 ba3abdb1a012d6c3bc56432284fd23fff18a1e614c39eab26da658ca8c2fdfd0  GMS, dynamic
 77e5f9f49767726e8119cd392476b1018a28df06ceb8d061ce40946d4948da3a  GMS + Aperture, dynamic
+e745049e7e81179a05b9a83bfc14f19b2c090dca803353a6a8d9f0e228110ee8  vanilla, ext4, non-dynamic
 ```
 
 Recovery ([OrangeFox](https://orangefox.download)) and the [POX kernel](https://github.com/pitpitpo/pox-kernel-begonia) will be bundled with each ROM once its builds finish.
