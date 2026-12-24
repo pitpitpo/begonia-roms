@@ -34,10 +34,10 @@ VoltageOS ships no Google apps source. The "GMS" build has only the built-in Gms
 
 | Build | Partitions | Size | Download |
 |---|---|---|---|
-| GMS (real Google apps) | dynamic | 2.74 GB | [GoFile](https://gofile.io/d/nQo1mjB1) |
+| GMS (real Google apps) | dynamic | 2.74 GB | [GoFile](https://gofile.io/d/hUkXpHMH) |
 | Vanilla | non-dynamic | 1.43 GB | [GoFile](https://gofile.io/d/A50IV3sY) |
 
-Both are signed with the public AOSP test keys (StatiX release keys are not public), both include the Aperture camera app, and both use **erofs**. The GMS build was packaged by hand because the disk was full; its checks are the same: `unzip -t` passed and the SHA-256 below is recorded.
+The first upload of the GMS build was missing `install/bin/flash_super_dummy.sh`; this link is the corrected zip (old sha256 `09a4a0bc...cf02f`, do not use it). Both are signed with the public AOSP test keys (StatiX release keys are not public), both include the Aperture camera app, and both use **erofs**. The GMS build was packaged by hand because the disk was full; its checks are the same: `unzip -t` passed and the SHA-256 below is recorded.
 
 ### SHA-256
 
@@ -52,7 +52,7 @@ ba3abdb1a012d6c3bc56432284fd23fff18a1e614c39eab26da658ca8c2fdfd0  GMS, dynamic
 e745049e7e81179a05b9a83bfc14f19b2c090dca803353a6a8d9f0e228110ee8  vanilla, ext4, non-dynamic
 83ddb578a86c869987a6c1b571fec91b488d8a0bfbb3695c15a8159d46f48640  VoltageOS GMS, dynamic
 c7770ba1b4d2e0823215c5e60f41f15eede140350ed593b39543e1a0640f36b6  VoltageOS vanilla flags, non-dynamic
-09a4a0bc5201f809164aa7a7b5475b74c260869240b257053ae46f0fcf5cf02f  StatiXOS GMS, dynamic
+6be99530495dd2e652d811a8e16adaa7d807daadc7b6ee736fa3aa740ac96615  StatiXOS GMS, dynamic
 688b133e441f2bc2b778e26e21f3cf5efaa00e61236a23e2403577d3956323b5  StatiXOS vanilla, non-dynamic
 ```
 
