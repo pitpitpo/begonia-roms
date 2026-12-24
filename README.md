@@ -39,6 +39,14 @@ VoltageOS ships no Google apps source. The "GMS" build has only the built-in Gms
 
 The first upload of the GMS build was missing `install/bin/flash_super_dummy.sh`; this link is the corrected zip (old sha256 `09a4a0bc...cf02f`, do not use it). Both are signed with the public AOSP test keys (StatiX release keys are not public), both include the Aperture camera app, and both use **erofs**. The GMS build was packaged by hand because the disk was full; its checks are the same: `unzip -t` passed and the SHA-256 below is recorded.
 
+### DerpFest 16.2 (Android 16, `16.2` branch)
+
+| Build | Partitions | Size | Download |
+|---|---|---|---|
+| GMS (real Google apps) | dynamic | 3.04 GB | [GoFile](https://gofile.io/d/WnHbxT7y) |
+
+The vanilla non-dynamic build is still to come. The zip is signed with the public AOSP test keys, includes the Aperture camera app, and was checked with `unzip -t` and its partition layout. It has not been flashed or booted by me. DerpFest's own repos are newer than parts of its framework, so two Lineage modules (`CellBroadcastService`, `ContactsProvider`) were pinned to versions that compile against it.
+
 ### SHA-256
 
 Compare with `sha256sum <file>`. The files on GoFile have longer names; only the hash matters.
@@ -54,6 +62,7 @@ e745049e7e81179a05b9a83bfc14f19b2c090dca803353a6a8d9f0e228110ee8  vanilla, ext4,
 c7770ba1b4d2e0823215c5e60f41f15eede140350ed593b39543e1a0640f36b6  VoltageOS vanilla flags, non-dynamic
 6be99530495dd2e652d811a8e16adaa7d807daadc7b6ee736fa3aa740ac96615  StatiXOS GMS, dynamic
 688b133e441f2bc2b778e26e21f3cf5efaa00e61236a23e2403577d3956323b5  StatiXOS vanilla, non-dynamic
+102d2474c28f6e9a59a0043531f2997e3a54a3b0fd8d7c2260d5b14ffbcbf215  DerpFest GMS, dynamic
 ```
 
 Recovery ([OrangeFox](https://orangefox.download)) and the [POX kernel](https://github.com/pitpitpo/pox-kernel-begonia) will be bundled with each ROM once its builds finish.
@@ -65,7 +74,7 @@ Newest Android 16 branch of each ROM. Every ROM gets a vanilla and a GMS build.
 | ROM | Branch | Builds | Android 17 |
 |---|---|---|---|
 | BlissRoms | `waterlily-qpr2` | vanilla non-dynamic, GMS dynamic | yes |
-| DerpFest | `16.2` | vanilla non-dynamic, GMS dynamic | yes |
+| DerpFest | `16.2` | vanilla non-dynamic (GMS dynamic is out) | yes |
 | YAAP | `sixteen` | vanilla non-dynamic, GMS dynamic | yes |
 | RisingOS | `sixteen-qpr2` | vanilla non-dynamic, GMS dynamic | yes |
 | Clover | `16-qpr2` | vanilla non-dynamic, GMS dynamic | yes |
