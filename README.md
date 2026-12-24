@@ -21,6 +21,24 @@ The first dynamic GMS build has no Aperture camera app. The "GMS + Aperture" bui
 
 **Vanilla** has no Google apps, **GMS** includes them. **Dynamic** uses dynamic partitions, **non-dynamic** uses plain system and vendor partitions.
 
+### VoltageOS 5.11 (Android 16, `16.2` branch)
+
+| Build | Partitions | Size | Download |
+|---|---|---|---|
+| GMS (built-in GmsCompat) | dynamic | 1.72 GB | [GoFile](https://gofile.io/d/DvV3itSO) |
+| Vanilla build flags | non-dynamic | 1.72 GB | [GoFile](https://gofile.io/d/nni2q48E) |
+
+VoltageOS ships no Google apps source. The "GMS" build has only the built-in GmsCompat app, not Google Play services. The non-dynamic build turns the GMS flag off, but the image still contains GmsCompat, so it is not a pure vanilla. Both use the **erofs** filesystem.
+
+### StatiXOS 9.2 (Android 16, `bp4a` branch)
+
+| Build | Partitions | Size | Download |
+|---|---|---|---|
+| GMS (real Google apps) | dynamic | 2.74 GB | [GoFile](https://gofile.io/d/nQo1mjB1) |
+| Vanilla | non-dynamic | 1.43 GB | [GoFile](https://gofile.io/d/A50IV3sY) |
+
+Both are signed with the public AOSP test keys (StatiX release keys are not public), both include the Aperture camera app, and both use **erofs**. The GMS build was packaged by hand because the disk was full; its checks are the same: `unzip -t` passed and the SHA-256 below is recorded.
+
 ### SHA-256
 
 Compare with `sha256sum <file>`. The files on GoFile have longer names; only the hash matters.
@@ -32,6 +50,10 @@ f47ce52dbc672746a03a978d8352fce27ea36e924cce70f2906313068eaf910a  vanilla, non-d
 ba3abdb1a012d6c3bc56432284fd23fff18a1e614c39eab26da658ca8c2fdfd0  GMS, dynamic
 77e5f9f49767726e8119cd392476b1018a28df06ceb8d061ce40946d4948da3a  GMS + Aperture, dynamic
 e745049e7e81179a05b9a83bfc14f19b2c090dca803353a6a8d9f0e228110ee8  vanilla, ext4, non-dynamic
+83ddb578a86c869987a6c1b571fec91b488d8a0bfbb3695c15a8159d46f48640  VoltageOS GMS, dynamic
+c7770ba1b4d2e0823215c5e60f41f15eede140350ed593b39543e1a0640f36b6  VoltageOS vanilla flags, non-dynamic
+09a4a0bc5201f809164aa7a7b5475b74c260869240b257053ae46f0fcf5cf02f  StatiXOS GMS, dynamic
+688b133e441f2bc2b778e26e21f3cf5efaa00e61236a23e2403577d3956323b5  StatiXOS vanilla, non-dynamic
 ```
 
 Recovery ([OrangeFox](https://orangefox.download)) and the [POX kernel](https://github.com/pitpitpo/pox-kernel-begonia) will be bundled with each ROM once its builds finish.
@@ -43,8 +65,6 @@ Newest Android 16 branch of each ROM. Every ROM gets a vanilla and a GMS build.
 | ROM | Branch | Builds | Android 17 |
 |---|---|---|---|
 | BlissRoms | `waterlily-qpr2` | vanilla non-dynamic, GMS dynamic | yes |
-| VoltageOS | `16.2` | vanilla non-dynamic, GMS dynamic | yes |
-| StatiXOS | `bp4a` | vanilla non-dynamic, GMS dynamic | none seen |
 | DerpFest | `16.2` | vanilla non-dynamic, GMS dynamic | yes |
 | YAAP | `sixteen` | vanilla non-dynamic, GMS dynamic | yes |
 | RisingOS | `sixteen-qpr2` | vanilla non-dynamic, GMS dynamic | yes |
