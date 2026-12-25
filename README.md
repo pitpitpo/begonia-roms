@@ -48,6 +48,14 @@ The first upload of the GMS build was missing `install/bin/flash_super_dummy.sh`
 
 Both zips are signed with the public AOSP test keys, includes the Aperture camera app, and was checked with `unzip -t` and its partition layout. The vanilla build has only system and vendor images (no dynamic partitions) and no Google apps. The vanilla zip was also packaged by hand because the disk filled up, and both builds had unzip -t pass and the SHA-256 recorded. Neither has been flashed or booted by me. DerpFest's own repos are newer than parts of its framework, so two Lineage modules (`CellBroadcastService`, `ContactsProvider`) were pinned to versions that compile against it.
 
+### YAAP sixteen (Android 16, `sixteen` branch)
+
+| Build | Partitions | Size | Download |
+|---|---|---|---|
+| Vanilla (microG, no Google apps) | non-dynamic (system + vendor) | 1.84 GB | [GoFile](https://gofile.io/d/4nBHJxpR) |
+
+YAAP's own default build ships microG instead of Google's apps, so this is its vanilla build, not a build with nothing in place of Google services. The zip is signed with the public AOSP test keys, includes the Aperture camera app, and was checked with `unzip -t` and its partition layout (system and vendor only). It has not been flashed or booted by me. YAAP does not ship Lineage's battery health service, so the Lineage health HAL and its policy were added from LineageOS 23.0, along with the touch interface the Xiaomi hardware code needs. The GMS dynamic build is still to come.
+
 ### SHA-256
 
 Compare with `sha256sum <file>`. The files on GoFile have longer names; only the hash matters.
@@ -65,6 +73,7 @@ c7770ba1b4d2e0823215c5e60f41f15eede140350ed593b39543e1a0640f36b6  VoltageOS vani
 688b133e441f2bc2b778e26e21f3cf5efaa00e61236a23e2403577d3956323b5  StatiXOS vanilla, non-dynamic
 102d2474c28f6e9a59a0043531f2997e3a54a3b0fd8d7c2260d5b14ffbcbf215  DerpFest GMS, dynamic
 1d79f06168020532334f71769f2caf46228d50e51ab749edd2b9b5b7a87b4f82  DerpFest vanilla, non-dynamic
+6e4485da7adb3464968e5128629befc0fc480f2a8002038a3a11e74980ae23b2  YAAP vanilla (microG), non-dynamic
 ```
 
 Recovery ([OrangeFox](https://orangefox.download)) and the [POX kernel](https://github.com/pitpitpo/pox-kernel-begonia) will be bundled with each ROM once its builds finish.
@@ -77,7 +86,7 @@ Newest Android 16 branch of each ROM. Every ROM gets a vanilla and a GMS build.
 |---|---|---|---|
 | BlissRoms | `waterlily-qpr2` | vanilla non-dynamic, GMS dynamic | yes |
 | DerpFest | `16.2` | done (vanilla non-dynamic and GMS dynamic are out) | yes |
-| YAAP | `sixteen` | vanilla non-dynamic, GMS dynamic | yes |
+| YAAP | `sixteen` | vanilla non-dynamic is out, GMS dynamic to come | yes |
 | RisingOS | `sixteen-qpr2` | vanilla non-dynamic, GMS dynamic | yes |
 | Clover | `16-qpr2` | vanilla non-dynamic, GMS dynamic | yes |
 | Infinity X | `16` | vanilla non-dynamic, GMS dynamic | yes |
